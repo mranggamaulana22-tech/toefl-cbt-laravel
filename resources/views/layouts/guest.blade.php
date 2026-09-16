@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data :class="$store.theme?.isDark ? 'dark' : ''">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" x-data :class="{ 'dark': $store.theme?.isDark }">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,19 +10,31 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
 
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-        
         <script>
-            document.addEventListener('alpine:init', () => {
-                Alpine.store('theme', {
-                    isDark: localStorage.getItem('theme') === null ? true : localStorage.getItem('theme') === 'dark',
-                    toggle() {
-                        this.isDark = !this.isDark;
-                        localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+            (function() {
+                const theme = localStorage.getItem('theme');
+                const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (isDark) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+
+                document.addEventListener('alpine:init', () => {
+                    if (!window.Alpine.store('theme')) {
+                        window.Alpine.store('theme', {
+                            isDark: isDark,
+                            toggle() {
+                                this.isDark = !this.isDark;
+                                localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+                            }
+                        });
                     }
-                })
-            })
+                });
+            })();
         </script>
+
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <style>
             .modern-fade-in {
@@ -39,7 +51,7 @@
             [x-cloak] { display: none !important; }
         </style>
     </head>
-    <body class="font-sans antialiased transition-colors duration-500" :class="$store.theme?.isDark ? 'bg-[#0b0d13]' : 'bg-slate-50'">
+    <body class="font-sans antialiased transition-colors duration-500" :class="$store.theme?.isDark ? 'bg-[#0b0d13]' :'bg-slate-50'">
         
         <div class="relative min-h-screen transition-all duration-700">
             

@@ -10,29 +10,21 @@ import voicePicker from './modules/voice-picker';
 
 window.Alpine = Alpine;
 
-// Global theme store (akses di semua komponen Alpine)
 document.addEventListener('alpine:init', () => {
-	Alpine.store('theme', {
-		// Ambil data dari localStorage, default ke dark jika kosong
-		isDark: localStorage.getItem('theme') === 'dark' || !localStorage.getItem('theme'),
-
-		toggle() {
-			this.isDark = !this.isDark;
-			localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
-			// Tambahkan/hapus class .dark di elemen HTML untuk Tailwind
-			if (this.isDark) {
-				document.documentElement.classList.add('dark');
-			} else {
-				document.documentElement.classList.remove('dark');
-			}
-		}
-	});
+	// NOTE: store 'theme' TIDAK didaftarkan di sini — store itu sudah
+	// didaftarkan dengan benar (lengkap dengan toggle() + localStorage
+	// persistence, dan disinkronkan dengan class .dark yang dipasang oleh
+	// script anti-FOUC) di resources/views/layouts/app.blade.php.
+	// Mendaftarkannya lagi di sini menyebabkan race condition antara dua
+	// definisi store yang berbeda logikanya, dan memunculkan flash putih
+	// (FOUC) di halaman exam/start, practice/start, dan student/review
+	// pada hasil `npm run build` (production), meski tidak terlihat di
+	// `npm run dev` karena timing eksekusi JS jauh lebih cepat.
 
 	// NOTE: store 'bg' TIDAK didaftarkan di sini — store itu sudah
 	// didaftarkan dengan benar (lengkap dengan toggle() + localStorage
 	// persistence) di resources/views/layouts/app.blade.php.
 	// Mendaftarkannya lagi di sini akan menimpa/merusak store yang sudah ada.
-
 });
 
 Alpine.data('examSession', (config) => examSession(config));

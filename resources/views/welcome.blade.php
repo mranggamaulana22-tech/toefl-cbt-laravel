@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" x-data :class="$store.theme?.isDark ? 'dark' : ''">
+<html lang="id" x-data :class="{ 'dark': $store.theme?.isDark }">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,16 +29,27 @@
             },
         };
 
-        document.addEventListener('alpine:init', () => {
-            Alpine.store('theme', {
-                // DEFAULT THEME: DARK (Jika user belum pernah memilih, otomatis gelap)
-                isDark: localStorage.getItem('theme') === null ? true : localStorage.getItem('theme') === 'dark',
-                toggle() {
-                    this.isDark = !this.isDark;
-                    localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+        (function() {
+            const theme = localStorage.getItem('theme');
+            const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            document.addEventListener('alpine:init', () => {
+                if (!window.Alpine.store('theme')) {
+                    window.Alpine.store('theme', {
+                        isDark: isDark,
+                        toggle() {
+                            this.isDark = !this.isDark;
+                            localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+                        }
+                    });
                 }
-            })
-        })
+            });
+        })();
     </script>
     <style>
         /* ── Base reset ─────────────────── */
@@ -234,7 +245,7 @@
                     <button @click="$store.theme.toggle()" 
                             class="relative flex h-10 w-10 items-center justify-center rounded-xl transition-all active:scale-90"
                             :class="$store.theme?.isDark ? 'bg-white/10 text-gold-300' : 'bg-brand-50 text-brand-700'">
-                        <i x-show="!$store.theme.isDark" class="fas fa-moon text-lg"></i>
+                        <i x-show="!$store.theme.isDark" x-cloak class="fas fa-moon text-lg"></i>
                         <i x-show="$store.theme.isDark" class="fas fa-sun text-lg" x-cloak></i>
                     </button>
 

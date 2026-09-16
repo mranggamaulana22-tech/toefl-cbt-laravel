@@ -28,14 +28,31 @@
 
         {{-- Player Lottie untuk file .json (specific version to prevent duplicate registration) --}}
         <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.2/dist/lottie-player.js" defer></script>
+
+        {{-- ANTI-FOUC: set class 'dark' di <html> SEBELUM Alpine boot, dan sinkronkan
+             Alpine.store('theme') dengan nilai yang sama persis, supaya tidak ada
+             jeda/flash antara class HTML dan store Alpine. --}}
         <script>
             (function() {
                 const theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (isDark) {
                     document.documentElement.classList.add('dark');
                 } else {
                     document.documentElement.classList.remove('dark');
                 }
+
+                document.addEventListener('alpine:init', () => {
+                    if (!window.Alpine.store('theme')) {
+                        window.Alpine.store('theme', {
+                            isDark: isDark,
+                            toggle() {
+                                this.isDark = !this.isDark;
+                                localStorage.setItem('theme', this.isDark ? 'dark' : 'light');
+                            }
+                        });
+                    }
+                });
             })();
         </script>
 
