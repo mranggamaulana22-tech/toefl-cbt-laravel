@@ -35,7 +35,7 @@
         <script>
             (function() {
                 const theme = localStorage.getItem('theme');
-                const isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                const isDark = theme !== 'light';
                 if (isDark) {
                     document.documentElement.classList.add('dark');
                 } else {
