@@ -77,15 +77,15 @@
                                 <div class="space-y-2.5">
                                     <div class="flex justify-between items-center px-4 py-2.5 rounded-lg bg-gray-50 dark:bg-white/5">
                                         <span class="text-sm text-gray-600 dark:text-slate-300">Listening</span>
-                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->correct_listening }}</span>
+                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->score_listening }}</span>
                                     </div>
                                     <div class="flex justify-between items-center px-4 py-2.5 rounded-lg bg-gray-50 dark:bg-white/5">
                                         <span class="text-sm text-gray-600 dark:text-slate-300">Structure</span>
-                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->correct_structure }}</span>
+                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->score_structure }}</span>
                                     </div>
                                     <div class="flex justify-between items-center px-4 py-2.5 rounded-lg bg-gray-50 dark:bg-white/5">
                                         <span class="text-sm text-gray-600 dark:text-slate-300">Reading</span>
-                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->correct_reading }}</span>
+                                        <span class="font-bold text-gray-900 dark:text-white">{{ $row->score_reading }}</span>
                                     </div>
                                     <div class="flex justify-between items-center px-4 py-2.5 rounded-lg bg-blue-50 dark:bg-blue-500/10">
                                         <span class="text-sm font-semibold text-blue-700 dark:text-blue-300">Total Skor</span>

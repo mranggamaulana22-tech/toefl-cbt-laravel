@@ -10,6 +10,14 @@
  * Exam/Practice extend this with their own initExam(), startTimer(),
  * and saveProgress() implementations (localStorage-only vs server-synced).
  *
+ * NOTE: answeredCount/progressPercent/timerPercent/timerWarning are plain
+ * methods (not getters). This object is spread (`...baseTestSession(...)`)
+ * inside examSession()/practiceSession(), and object spread evaluates
+ * getters ONCE at spread-time rather than preserving them as live
+ * accessors — so as getters they would "freeze" at their initial value
+ * and never update as state changes. Call them as functions in Blade,
+ * e.g. x-text="answeredCount()" instead of x-text="answeredCount".
+ *
  * @param {Object} config
  * @param {number} config.totalQuestions
  * @param {Array}  config.questionCategories
@@ -187,16 +195,16 @@ export function baseTestSession(config) {
             return `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
         },
 
-        get answeredCount() {
+        answeredCount() {
             return Object.keys(this.answers).length;
         },
-        get progressPercent() {
-            return this.totalQuestions > 0 ? Math.round((this.answeredCount / this.totalQuestions) * 100) : 0;
+        progressPercent() {
+            return this.totalQuestions > 0 ? Math.round((this.answeredCount() / this.totalQuestions) * 100) : 0;
         },
-        get timerPercent() {
+        timerPercent() {
             return Math.round((this.timeLeft / (120 * 60)) * 100);
         },
-        get timerWarning() {
+        timerWarning() {
             return this.timeLeft <= 600;
         },
 

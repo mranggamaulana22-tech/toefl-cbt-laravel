@@ -47,13 +47,13 @@
         <div class="rounded-xl border border-white/10 bg-[#1e2a3a] px-5 py-2 text-center">
             <div class="text-[9px] uppercase tracking-widest text-white/30 mb-0.5">Sisa Waktu</div>
             <div class="font-mono text-xl font-semibold leading-none tracking-wider"
-                 :class="timerWarning ? 'text-red-400' : 'text-emerald-400'"
+                :class="timerWarning() ? 'text-red-400' : 'text-emerald-400'"
                  x-text="formatTime(timeLeft)"></div>
         </div>
         <div class="h-1 w-32 overflow-hidden rounded-full bg-white/[0.07]">
             <div class="h-full rounded-full transition-all duration-1000"
-                 :class="timerWarning ? 'bg-red-500' : 'bg-emerald-500'"
-                 :style="'width:' + timerPercent + '%'"></div>
+                :class="timerWarning() ? 'bg-red-500' : 'bg-emerald-500'"
+                :style="'width:' + timerPercent() + '%'"></div>
         </div>
     </div>
 
@@ -61,12 +61,12 @@
     <div class="flex flex-col items-end gap-2">
         <div class="flex flex-col items-end gap-1">
             <div class="text-[9px] uppercase tracking-widest text-white/30">Progres Pengerjaan</div>
-            <div class="h-1.5 w-36 overflow-hidden rounded-full bg-white/[0.07]">
-                <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-400 transition-all duration-300"
-                     :style="'width:' + progressPercent + '%'"></div>
+                <div class="h-1.5 w-36 overflow-hidden rounded-full bg-white/[0.07]">
+                    <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-400 transition-all duration-300"
+                         :style="'width:' + progressPercent() + '%'"></div>
             </div>
             <div class="text-[11px] text-white/40">
-                <span class="font-medium text-white/70" x-text="answeredCount"></span> dari <span x-text="totalQuestions"></span> terjawab
+                    <span class="font-medium text-white/70" x-text="answeredCount()"></span> dari <span x-text="totalQuestions"></span> terjawab
             </div>
         </div>
         <button type="button" @click="showNavigator = !showNavigator" :disabled="isAutoSubmitting"

@@ -29,12 +29,12 @@ class TrendDataBuilder
             ->limit(5)
             ->get([
                 'score_total',
-                'correct_listening',
-                'correct_structure',
-                'correct_reading',
+                'score_listening',
+                'score_structure',
+                'score_reading',
             ]);
 
-        return $this->buildTrendPayload($previousResults);
+        return $this->buildTrendPayload($previousResults, 'score_listening', 'score_structure', 'score_reading');
     }
 
     /**
@@ -60,13 +60,16 @@ class TrendDataBuilder
                 'correct_reading',
             ]);
 
-        return $this->buildTrendPayload($previousResults);
+        return $this->buildTrendPayload($previousResults, 'correct_listening', 'correct_structure', 'correct_reading');
     }
 
     /**
      * Build trend payload from collection of previous results
+     *
+     * $listeningCol/$structureCol/$readingCol let this work for both
+     * Result (score_*) and PracticeResult (correct_*) column naming.
      */
-    protected function buildTrendPayload($previousResults): array
+    protected function buildTrendPayload($previousResults, string $listeningCol, string $structureCol, string $readingCol): array
     {
         $previousTestsCount = $previousResults->count();
 
@@ -81,13 +84,13 @@ class TrendDataBuilder
         return [
             'previous_tests_count' => $previousTestsCount,
             'previous_avg_score_total' => round((float) $previousResults->avg('score_total'), 2),
-            'previous_avg_listening' => round((float) $previousResults->avg('correct_listening'), 2),
-            'previous_avg_structure' => round((float) $previousResults->avg('correct_structure'), 2),
-            'previous_avg_reading' => round((float) $previousResults->avg('correct_reading'), 2),
+            'previous_avg_listening' => round((float) $previousResults->avg($listeningCol), 2),
+            'previous_avg_structure' => round((float) $previousResults->avg($structureCol), 2),
+            'previous_avg_reading' => round((float) $previousResults->avg($readingCol), 2),
             'previous_session_score_total' => (float) ($previousSession->score_total ?? 0),
-            'previous_session_listening' => (float) ($previousSession->correct_listening ?? 0),
-            'previous_session_structure' => (float) ($previousSession->correct_structure ?? 0),
-            'previous_session_reading' => (float) ($previousSession->correct_reading ?? 0),
+            'previous_session_listening' => (float) ($previousSession->{$listeningCol} ?? 0),
+            'previous_session_structure' => (float) ($previousSession->{$structureCol} ?? 0),
+            'previous_session_reading' => (float) ($previousSession->{$readingCol} ?? 0),
         ];
     }
 }

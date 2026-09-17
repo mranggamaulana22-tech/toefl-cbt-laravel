@@ -55,12 +55,16 @@ class ResponseFormatter
             ? $this->analysisMetaBuilder->buildForResult($item, $durationMinutes)
             : $this->analysisMetaBuilder->buildForPractice($item, $durationMinutes);
 
+        [$listening, $structure, $reading] = $item instanceof Result
+            ? [$item->score_listening, $item->score_structure, $item->score_reading]
+            : [$item->correct_listening, $item->correct_structure, $item->correct_reading];
+
         return [
             'id' => $item->id,
             'score_total' => $item->score_total,
-            'correct_listening' => $item->correct_listening,
-            'correct_structure' => $item->correct_structure,
-            'correct_reading' => $item->correct_reading,
+            'correct_listening' => $listening,
+            'correct_structure' => $structure,
+            'correct_reading' => $reading,
             'submitted_at' => $item->submitted_at,
             'ai_suggestion' => $item->ai_suggestion,
             'ai_generated_at' => $item->ai_generated_at,

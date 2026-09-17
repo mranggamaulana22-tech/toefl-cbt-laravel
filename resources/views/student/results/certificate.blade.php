@@ -101,13 +101,13 @@
                             <td class="border border-slate-800 px-6 py-2">
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-700">Listening Comprehension:</span> 
-                                    <strong class="text-xl">{{ $result->correct_listening }}</strong>
+                                    <strong class="text-xl">{{ $result->score_listening }}</strong>
                                 </div>
                             </td>
                             <td class="border border-slate-800 px-6 py-2">
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-700">Structure & Written Expression:</span> 
-                                    <strong class="text-xl">{{ $result->correct_structure }}</strong>
+                                    <strong class="text-xl">{{ $result->score_structure }}</strong>
                                 </div>
                             </td>
                         </tr>
@@ -115,7 +115,7 @@
                             <td class="border border-slate-800 px-6 py-2">
                                 <div class="flex justify-between items-center">
                                     <span class="text-slate-700">Reading Comprehension:</span> 
-                                    <strong class="text-xl">{{ $result->correct_reading }}</strong>
+                                    <strong class="text-xl">{{ $result->score_reading }}</strong>
                                 </div>
                             </td>
                             <td class="border border-slate-800 px-6 py-2 bg-slate-100/50">

@@ -32,7 +32,6 @@ class StudentStatsAggregator
             ->latest('submitted_at')
             ->first();
 
-        // Combined into single query: best_score + total_attempts in one round-trip
         $examAgg = Result::where('user_id', $user->id)
             ->whereNotNull('submitted_at')
             ->selectRaw('MAX(score_total) as best_score, COUNT(*) as total_attempts')
@@ -41,7 +40,6 @@ class StudentStatsAggregator
         $bestScore = (int) ($examAgg->best_score ?? 0);
         $totalAttempts = (int) ($examAgg->total_attempts ?? 0);
 
-        // Combined into single query: best_score + attempt_count for practice
         $practiceAgg = PracticeResult::where('user_id', $user->id)
             ->whereNotNull('submitted_at')
             ->selectRaw('MAX(score_total) as best_score, COUNT(*) as total_attempts')
@@ -58,11 +56,11 @@ class StudentStatsAggregator
 
         $canStart = $examSetting->is_open && !$hasAttemptedCurrentCycle;
 
-        $completionPercent = 0;
-        if ($latestResult) {
-            $answered = (int) $latestResult->correct_listening + (int) $latestResult->correct_structure + (int) $latestResult->correct_reading;
-            $completionPercent = (int) min(100, round(($answered / 50) * 100));
-        }
+        // TODO: dicek ulang maksud aslinya — kode ini cuma jalan kalau ujian
+        // SUDAH disubmit, jadi "completion" di sini disederhanakan jadi 100%
+        // selalu, alih-alih dihitung dari correct_listening/structure/reading
+        // (kolom itu tidak ada di tabel `results`; lihat catatan chat).
+        $completionPercent = $latestResult ? 100 : 0;
 
         $practiceProgressPercent = 0;
         if ($latestPracticeResult) {
@@ -113,13 +111,6 @@ class StudentStatsAggregator
         ];
     }
 
-    /**
-     * Build a full user_id => rank map for the given exam cycle, cached as a whole.
-     * This is computed ONCE per cache window regardless of how many students load
-     * the dashboard, instead of running a full GROUP BY scan per user per request.
-     *
-     * @return \Illuminate\Support\Collection<int, int> user_id => rank
-     */
     protected function buildExamRankTable(int $cycle): \Illuminate\Support\Collection
     {
         $userIds = Result::whereNotNull('submitted_at')
@@ -132,13 +123,6 @@ class StudentStatsAggregator
         return $userIds->mapWithKeys(fn ($userId, $index) => [$userId => $index + 1]);
     }
 
-    /**
-     * Build a full user_id => rank map for practice results, cached as a whole.
-     * Replaces the old per-request full-table scan (previously run uncached
-     * on every single dashboard load).
-     *
-     * @return \Illuminate\Support\Collection<int, int> user_id => rank
-     */
     protected function buildPracticeRankTable(): \Illuminate\Support\Collection
     {
         $userIds = PracticeResult::whereNotNull('submitted_at')

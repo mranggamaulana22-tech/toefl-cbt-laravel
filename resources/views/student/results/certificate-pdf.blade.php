@@ -160,11 +160,11 @@
 
         <table class="score-table">
             <tr>
-                <td class="label">Listening Comprehension:<span class="value" style="float:right;">{{ $result->correct_listening }}</span></td>
-                <td class="label">Structure &amp; Written Expression:<span class="value" style="float:right;">{{ $result->correct_structure }}</span></td>
+                <td class="label">Listening Comprehension:<span class="value" style="float:right;">{{ $result->score_listening }}</span></td>
+                <td class="label">Structure &amp; Written Expression:<span class="value" style="float:right;">{{ $result->score_structure }}</span></td>
             </tr>
             <tr>
-                <td class="label">Reading Comprehension:<span class="value" style="float:right;">{{ $result->correct_reading }}</span></td>
+                <td class="label">Reading Comprehension:<span class="value" style="float:right;">{{ $result->score_reading }}</span></td>
                 <td class="total-label">Total Score:<span class="total-value" style="float:right;">{{ $result->score_total }}</span></td>
             </tr>
         </table>

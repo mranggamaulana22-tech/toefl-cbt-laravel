@@ -36,15 +36,15 @@
                             <div class="mt-5 grid gap-3 sm:grid-cols-3">
                                 <div class="rounded-2xl border p-4 transition-colors" :class="$store.theme?.isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200'">
                                     <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Listening</p>
-                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->correct_listening }}</p>
+                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->score_listening }}</p>
                                 </div>
                                 <div class="rounded-2xl border p-4 transition-colors" :class="$store.theme?.isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200'">
                                     <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Structure</p>
-                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->correct_structure }}</p>
+                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->score_structure }}</p>
                                 </div>
                                 <div class="rounded-2xl border p-4 transition-colors" :class="$store.theme?.isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200'">
                                     <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Reading</p>
-                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->correct_reading }}</p>
+                                    <p class="mt-2 text-2xl font-black" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">{{ $result->score_reading }}</p>
                                 </div>
                             </div>
                         </div>
@@ -55,7 +55,7 @@
                                  :class="$store.theme?.isDark ? 'bg-gradient-to-br from-indigo-900/90 via-indigo-800/90 to-sky-900/90 border-indigo-500/30' : 'bg-gradient-to-br from-indigo-700 via-indigo-600 to-sky-600 border-indigo-300 shadow-[0_16px_40px_rgba(30,64,175,0.30)]'">
                                 <p class="text-xs font-bold uppercase tracking-[0.22em] text-indigo-200">Langkah Berikutnya</p>
                                 <h3 class="mt-2 text-2xl font-black">Lanjut ke dashboard atau cetak sertifikat.</h3>
-                                <p class="mt-3 text-sm leading-7 text-indigo-100/90">Kamu bisa melihat riwayat lengkap atau mencetak sertifikat untuk arsip pribadi.</p>
+                                <p class="mt-3 text-sm leading-7 text-indigo-100/90">Kamu bisa melihat riwayat lengkapatau mencetak sertifikat untuk arsip pribadi.</p>
 
                                 <div class="mt-6 flex flex-col gap-3">
                                     <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center rounded-2xl bg-white px-5 py-3 text-sm font-bold text-indigo-700 transition hover:bg-indigo-50 hover:scale-[1.02] active:scale-95 shadow-lg">

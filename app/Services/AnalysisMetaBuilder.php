@@ -24,9 +24,9 @@ class AnalysisMetaBuilder
 
         return $this->build([
             'score_total' => (float) $result->score_total,
-            'correct_listening' => (float) $result->correct_listening,
-            'correct_structure' => (float) $result->correct_structure,
-            'correct_reading' => (float) $result->correct_reading,
+            'correct_listening' => (float) $result->score_listening,
+            'correct_structure' => (float) $result->score_structure,
+            'correct_reading' => (float) $result->score_reading,
             'duration_minutes' => $durationMinutes,
         ], $trend);
     }

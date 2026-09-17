@@ -60,9 +60,9 @@
                                     <tr class="history-table-row transition hover:bg-slate-50/70">
                                         <td class="px-6 py-4 text-slate-600">{{ $result->submitted_at?->format('d M Y H:i') ?? $result->created_at->format('d M Y H:i') }}</td>
                                         <td class="px-6 py-4 text-lg font-black text-slate-900">{{ $result->score_total }}</td>
-                                        <td class="px-6 py-4 text-slate-700">{{ $result->correct_listening }}</td>
-                                        <td class="px-6 py-4 text-slate-700">{{ $result->correct_structure }}</td>
-                                        <td class="px-6 py-4 text-slate-700">{{ $result->correct_reading }}</td>
+                                        <td class="px-6 py-4 text-slate-700">{{ $result->score_listening }}</td>
+                                        <td class="px-6 py-4 text-slate-700">{{ $result->score_structure }}</td>
+                                        <td class="px-6 py-4 text-slate-700">{{ $result->score_reading }}</td>
                                         <td class="px-6 py-4 text-center">
                                             <a href="{{ route('student.results.certificate', $result->id) }}" target="_blank" class="inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700">
                                                 Cetak Sertifikat
@@ -88,15 +88,15 @@
                                     <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm">
                                         <div class="history-mobile-mini rounded-2xl bg-white p-3">
                                             <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Listening</p>
-                                            <p class="mt-1 font-bold text-slate-900">{{ $result->correct_listening }}</p>
+                                            <p class="mt-1 font-bold text-slate-900">{{ $result->score_listening }}</p>
                                         </div>
                                         <div class="history-mobile-mini rounded-2xl bg-white p-3">
                                             <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Structure</p>
-                                            <p class="mt-1 font-bold text-slate-900">{{ $result->correct_structure }}</p>
+                                            <p class="mt-1 font-bold text-slate-900">{{ $result->score_structure }}</p>
                                         </div>
                                         <div class="history-mobile-mini rounded-2xl bg-white p-3">
                                             <p class="text-[11px] uppercase tracking-[0.18em] text-slate-400">Reading</p>
-                                            <p class="mt-1 font-bold text-slate-900">{{ $result->correct_reading }}</p>
+                                            <p class="mt-1 font-bold text-slate-900">{{ $result->score_reading }}</p>
                                         </div>
                                     </div>
 

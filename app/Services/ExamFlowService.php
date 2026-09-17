@@ -52,9 +52,6 @@ class ExamFlowService
                 ->first();
 
             if (!$examSession) {
-                // Soal ditarik khusus dari paket yang admin pilih saat
-                // membuka sesi ini (exam_settings.paket_soal_id), bukan
-                // lagi lintas semua paket.
                 $questionIds = $this->questionSelectionService->generateOrderedExamQuestionIds($setting->paket_soal_id);
 
                 if (empty($questionIds)) {
@@ -77,9 +74,6 @@ class ExamFlowService
                 Result::create([
                     'user_id' => $userId,
                     'exam_cycle' => $setting->current_cycle,
-                    // Snapshot paket yang dipakai saat itu, supaya kalau
-                    // admin ganti paket aktif di sesi berikutnya, riwayat
-                    // hasil ujian mahasiswa ini tetap mencatat paket aslinya.
                     'paket_soal_id' => $setting->paket_soal_id,
                     'started_at' => now(),
                 ]);
@@ -162,9 +156,9 @@ class ExamFlowService
             $scoreSummary = $this->scoringService->calculateScoreSummary($correct);
 
             $lockedResult->update([
-                'correct_listening' => $correct['listening'],
-                'correct_structure' => $correct['structure'],
-                'correct_reading' => $correct['reading'],
+                'score_listening' => $scoreSummary['listening_score'],
+                'score_structure' => $scoreSummary['structure_score'],
+                'score_reading' => $scoreSummary['reading_score'],
                 'score_total' => $scoreSummary['total_score'],
                 'submitted_at' => now(),
             ]);
@@ -177,10 +171,6 @@ class ExamFlowService
             ];
         });
 
-        // Generate sertifikat PDF di luar transaction (proses I/O ke disk,
-        // tidak perlu ikut lock transaksi DB). Kalau generate gagal,
-        // kegagalan ini TIDAK membatalkan submission — siswa tetap dapat
-        // skornya, sertifikat bisa di-generate ulang nanti saat diakses.
         try {
             $this->certificateService->ensureGenerated($submission['result']);
         } catch (\Throwable $e) {

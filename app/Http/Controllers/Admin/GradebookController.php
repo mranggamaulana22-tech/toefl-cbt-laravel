@@ -76,9 +76,9 @@ class GradebookController extends Controller
                 $result->user?->npm,
                 $result->user?->class,
                 $result->user?->angkatan,
-                $result->correct_listening,
-                $result->correct_structure,
-                $result->correct_reading,
+                $result->score_listening,
+                $result->score_structure,
+                $result->score_reading,
                 $result->score_total,
             ], null, 'A' . $rowNumber);
             $rowNumber++;
