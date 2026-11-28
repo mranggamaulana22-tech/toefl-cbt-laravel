@@ -229,14 +229,14 @@
                 <div class="flex items-center gap-3">
                     <div class="relative">
                         <img src="{{ asset('images/logo.webp') }}"
-                             alt="Logo Politeknik Piksi Ganesha"
+                             alt="Logo Politeknik Piksi Ganesha Indonesia"
                              width="44" height="44"
                              loading="lazy"
                              class="h-11 w-11 rounded-full border-2 border-brand-200 object-cover icon-ring">
                     </div>
                     <div>
                         <p class="text-[10px] font-semibold uppercase tracking-[0.3em]" :class="$store.theme?.isDark ? 'text-brand-400' : 'text-brand-600'">TOEFL CBT</p>
-                        <p class="text-sm font-bold text-slate-900 sm:text-base leading-tight" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">Politeknik Piksi Ganesha</p>
+                        <p class="text-sm font-bold text-slate-900 sm:text-base leading-tight" :class="$store.theme?.isDark ? 'text-white' : 'text-slate-900'">Politeknik Piksi Ganesha Indonesia</p>
                     </div>
                 </div>
 
@@ -308,7 +308,7 @@
 
                     {{-- Sub --}}
                     <p class="anim-hero-sub relative mt-5 max-w-xl text-sm leading-relaxed text-violet-200 sm:text-[0.95rem]">
-                        Sistem Computer Based Test untuk mahasiswa Politeknik Piksi Ganesha — dengan kontrol sesi admin, timer otomatis, dan evaluasi hasil terintegrasi.
+                        Sistem Computer Based Test untuk mahasiswa Politeknik Piksi Ganesha Indonesia — dengan kontrol sesi admin, timer otomatis, dan evaluasi hasil terintegrasi.
                     </p>
 
                     {{-- CTA Buttons --}}
@@ -360,7 +360,7 @@
                     {{-- Gedung photo with float --}}
                     <div class="relative h-56 overflow-hidden border-b sm:h-64 lg:h-56" :class="$store.theme?.isDark ? 'border-white/5' : 'border-slate-100'">
                         <img src="{{ asset('images/gedung.webp') }}"
-                             alt="Gedung Politeknik Piksi Ganesha"
+                             alt="Gedung Politeknik Piksi Ganesha Indonesia"
                              width="1200" height="800"
                              loading="lazy"
                              class="float-img h-full w-full object-cover scale-105">
